@@ -28,7 +28,7 @@
           <xsl:call-template name="COMMON_Title" />
         </xsl:for-each>
       </xsl:when>
-      <xsl:when test="./p:datafield[@tag='036F'][starts-with(p:subfield[@code='R'],'Ob')]">
+      <xsl:when test="./p:datafield[@tag='036F'][starts-with(p:subfield[@code='R'],'Ob') or starts-with(p:subfield[@code='R'],'Od')]">
         <xsl:for-each select="./p:datafield[@tag='036F'][1]"><!-- 4180 -->
           <xsl:call-template name="COMMON_Title" />
         </xsl:for-each>
