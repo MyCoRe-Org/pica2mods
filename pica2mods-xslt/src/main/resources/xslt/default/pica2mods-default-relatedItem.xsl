@@ -539,15 +539,17 @@
         </xsl:for-each>  
       </xsl:otherwise>
     </xsl:choose>
-    <mods:originInfo>
-      <xsl:attribute name="eventType">publication</xsl:attribute>
-      <xsl:call-template name="common_date_issued">
-        <xsl:with-param name="datafield" select="$parent/p:datafield[@tag='011@']" />
-      </xsl:call-template>
-      <xsl:call-template name="common_edition">
-        <xsl:with-param name="record" select="$parent" />
-      </xsl:call-template>
-    </mods:originInfo>
+    <xsl:if test="$parent/p:datafield[@tag='032@'] or $parent/p:datafield[@tag='011@']">
+      <mods:originInfo>
+        <xsl:attribute name="eventType">publication</xsl:attribute>
+        <xsl:call-template name="common_date_issued">
+          <xsl:with-param name="datafield" select="$parent/p:datafield[@tag='011@']" />
+        </xsl:call-template>
+        <xsl:call-template name="common_edition">
+          <xsl:with-param name="record" select="$parent" /> <!--032@  4020 Ausgabe -->
+        </xsl:call-template>
+      </mods:originInfo>
+    </xsl:if>
     
     <xsl:for-each select="$parent/p:datafield[@tag='006Z']/p:subfield[@code='0']">
       <mods:identifier type="zdb">

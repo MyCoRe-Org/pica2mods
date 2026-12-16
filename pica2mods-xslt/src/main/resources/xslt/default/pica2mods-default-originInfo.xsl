@@ -45,7 +45,7 @@
           <xsl:with-param name="record" select="." />
         </xsl:call-template>
         <xsl:call-template name="common_edition">
-          <xsl:with-param name="record" select="." />
+          <xsl:with-param name="record" select="." /> <!-- 032@ / 4020 Ausgabe  -->
         </xsl:call-template>
         <xsl:call-template name="common_issuance">
           <xsl:with-param name="record" select="." />
@@ -232,7 +232,7 @@
 
   <xsl:template name="common_edition">
     <xsl:param name="record" />
-    <xsl:for-each select="$record/p:datafield[@tag='032@']"> <!-- 4020 Ausgabe -->
+    <xsl:for-each select="$record/p:datafield[@tag='032@']"> <!-- 4020 Ausgabe (nicht wiederholbar) -->
       <mods:edition>
         <xsl:choose>
           <xsl:when test="./p:subfield[@code='h']">
@@ -247,7 +247,6 @@
       </mods:edition>
     </xsl:for-each>
   </xsl:template>
-
 
   <xsl:template name="common_date_issued">
     <xsl:param name="datafield" />
