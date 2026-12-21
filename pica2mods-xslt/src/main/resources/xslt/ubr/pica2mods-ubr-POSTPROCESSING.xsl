@@ -136,7 +136,7 @@
   <!-- update location -->
   <xsl:template match="mods:mods/mods:location[mods:url]" mode="ubrPostProcessing">
      <xsl:choose>
-       <xsl:when test="./mods:url/text() = ../mods:identifier[@type='purl']/text()">
+       <xsl:when test="replace(./mods:url/text(), 'http://', 'https://') = replace(../mods:identifier[@type='purl']/text(), 'http://', 'https://')">
          <mods:location>
            <xsl:copy-of select="./@*" />
            <mods:physicalLocation type="online" authorityURI="http://d-nb.info/gnd/"
