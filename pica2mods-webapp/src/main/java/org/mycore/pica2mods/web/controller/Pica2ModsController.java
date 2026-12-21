@@ -11,7 +11,7 @@ import java.util.Objects;
 import javax.xml.transform.stream.StreamSource;
 
 import org.apache.tomcat.util.http.fileupload.IOUtils;
-import org.mycore.pica2mods.validation.ModsValidator;
+import org.mycore.pica2mods.validation.ModsSchematronValidator;
 import org.mycore.pica2mods.web.Pica2ModsWebapp;
 import org.mycore.pica2mods.web.Pica2ModsWebappConfig;
 import org.mycore.pica2mods.web.util.XMLSchemaValidator;
@@ -44,11 +44,11 @@ public class Pica2ModsController {
     @Value("${pica2mods.validation.schematron_resource}")
     private String schematronResource;
     
-    private ModsValidator modsValidator;
+    private ModsSchematronValidator modsValidator;
     
     @PostConstruct
     private void init() {
-        modsValidator = new ModsValidator(schematronResource);
+        modsValidator = new ModsSchematronValidator(schematronResource);
     }
 
     @GetMapping("/")
